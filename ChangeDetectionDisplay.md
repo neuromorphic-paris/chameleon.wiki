@@ -14,7 +14,7 @@ namespace chameleon {
 
             /// setCanvasSize defines the display size in pixels.
             /// The size will be passed to the openGL renderer, therefore it should only be set once.
-            virtual void setCanvasSize(Size canvasSize);
+            virtual void setCanvasSize(QSize canvasSize);
 
             /// canvasSize returns the currently used canvasSize.
             virtual QSize canvasSize() const;
