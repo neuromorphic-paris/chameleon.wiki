@@ -55,24 +55,35 @@ namespace chameleon {
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
 - `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
 - `whiteTimeDeltas` are the exposure measurements corresponding to a white scene.
-- `initialTimestamp` is the initial timestamp used to compute decays.
+- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
 - `Event` must have at least the properties `x`, `y` and `isIncrease`.
 
-`chameleon::ChangeDetectionDisplay` is associated with a `chameleon::ChangeDetectionDisplayRenderer` to handle OpenGL calls.
+`chameleon::ColorDisplay` is associated with a `chameleon::ColorDisplayRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
-    class ChangeDetectionDisplayRenderer : public QObject, public QOpenGLFunctions {
+    class ColorDisplayRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            ChangeDetectionDisplayRenderer(QSize canvasSize, float decay, float initialTimestamp);
+            ColorDisplayRenderer(QSize canvasSize, float discardRatio);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
 
+            /// setDiscards defines the discards.
+            /// If both the black and white discards are zero (default), the discards are computed automatically.
+            virtual void setDiscards(QVector2D discards);
+
+            /// setWhiteTimeDeltas defines the time deltas associated with the camera white point.
+            virtual void setWhiteTimeDeltas(QVector3D whiteTimeDeltas);
+
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
+
+        signals:
+            /// discardsChanged notifies a change in the discards.
+            void discardsChanged(QVector2D discards);
 
         public slots:
 
@@ -83,8 +94,7 @@ namespace chameleon {
 ```
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `decay` is the decay's time constant in microseconds.
-- `initialTimestamp` is the initial timestamp used to compute decays.
-- `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
-- `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
+- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
+- `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
+- `whiteTimeDeltas` are the exposure measurements corresponding to a white scene.
 - `Event` must have at least the properties `x`, `y` and `isIncrease`.
