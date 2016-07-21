@@ -1,6 +1,6 @@
 In header [&lt;tarsier/changeDetectionDisplay.hpp&gt;](../blob/master/source/changeDetectionDisplay.hpp).
 
-`chameleon::ChangeDetectionDisplay` displays a stream of events.
+`chameleon::ChangeDetectionDisplay` displays a stream of DVS-like events.
 
 ```cpp
 namespace chameleon {
@@ -57,6 +57,6 @@ namespace chameleon {
 }
 ```
 
-- The  is the color used to fill the window.
+- `event` is the color used to fill the window.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
