@@ -92,9 +92,3 @@ namespace chameleon {
     };
 }
 ```
-
-- `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
-- `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
-- `whiteTimeDeltas` are the exposure measurements corresponding to a white scene.
-- `Event` must have at least the properties `x`, `y` and `isIncrease`.
