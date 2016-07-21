@@ -47,7 +47,7 @@ namespace chameleon {
 
         public slots:
 
-            /// paint triggers a draw.
+            /// paint sends commands to the GPU.
             void paint();
     };
 }
