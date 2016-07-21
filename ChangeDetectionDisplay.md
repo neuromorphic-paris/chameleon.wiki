@@ -4,18 +4,38 @@ In header [&lt;tarsier/changeDetectionDisplay.hpp&gt;](../blob/master/source/cha
 
 ```cpp
 namespace chameleon {
-    class BackgroundCleaner : public QQuickItem {
+    class ChangeDetectionDisplay : public QQuickItem {
         Q_OBJECT
-        Q_PROPERTY(QColor color READ color WRITE setColor)
+        Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
+        Q_PROPERTY(float decay READ decay WRITE setDecay)
+        Q_PROPERTY(float currentTimestamp READ currentTimestamp WRITE setCurrentTimestamp)
         public:
-            BackgroundCleaner();
+            ChangeDetectionDisplay();
 
-            /// setColor defines the clear color.
-            /// The color will be passed to the openGL renderer, therefore it should only be set once.
-            virtual void setColor(QColor color);
+            /// setCanvasSize defines the display size in pixels.
+            /// The size will be passed to the openGL renderer, therefore it should only be set once.
+            virtual void setCanvasSize(Size canvasSize);
 
-            /// color returns the currently used color.
-            virtual QColor color() const;
+            /// canvasSize returns the currently used canvasSize.
+            virtual QSize canvasSize() const;
+
+            /// setDecay defines the pixel decay.
+            /// The decay will be passed to the openGL renderer, therefore it should only be set once.
+            virtual void setDecay(float decay);
+
+            /// decay returns the currently used decay.
+            virtual float decay() const;
+
+            /// setCurrentTimestamp defines the initial timestamp.
+            /// The current timestamp will be passed to the openGL renderer, therefore it should only be set once.
+            virtual void setCurrentTimestamp(float currentTimestamp);
+
+            /// currentTimestamp returns the initial timestamp.
+            virtual float currentTimestamp() const;
+
+            /// push adds an event to the display.
+            template<typename Event>
+            void push(Event event);
 
         public slots:
 
@@ -31,9 +51,10 @@ namespace chameleon {
 }
 ```
 
-- `color` is the color used to fill the window.
+- `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
+- `decay` is the decay's time constant in microseconds.
 
-`chameleon::BackgroundCleaner` is associated with a `chameleon::BackgroundCleanerRenderer` to handle OpenGL calls.
+`chameleon::ChangeDetectionDisplay` is associated with a `chameleon::ChangeDetectionDisplayRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
@@ -57,6 +78,9 @@ namespace chameleon {
 }
 ```
 
-- `Event` must have at least the properties `x`, `y` and `isIncrease`.
+- `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
+- `decay` is the decay's time constant in microseconds.
+- `currentTimestamp` is the initial timestamp.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
+- `Event` must have at least the properties `x`, `y` and `isIncrease`.
