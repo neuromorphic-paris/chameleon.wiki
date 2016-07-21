@@ -57,6 +57,6 @@ namespace chameleon {
 }
 ```
 
-- `event` is the color used to fill the window.
+- `Event` must have at least the properties `x`, `y` and `isIncrease`.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
