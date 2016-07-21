@@ -77,7 +77,7 @@ namespace chameleon {
 - `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
 - `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
 - `colormap` determines how exposure measurements are mapped to pixel colors.
-- `Event` must have at least the properties `x`, `y`, `red`, `green` and `blue`.
+- `Event` must have at least the properties `x`, `y` and `timeDelta`.
 
 `chameleon::ogarithmicDisplay` is associated with a `chameleon::LogarithmicDisplayRenderer` to handle OpenGL calls.
 
