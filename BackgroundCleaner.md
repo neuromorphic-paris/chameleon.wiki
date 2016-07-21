@@ -53,6 +53,5 @@ namespace chameleon {
 }
 ```
 
-- `color` is the color used to fill the window.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
