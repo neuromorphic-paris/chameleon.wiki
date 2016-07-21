@@ -79,7 +79,7 @@ namespace chameleon {
 - `colormap` determines how exposure measurements are mapped to pixel colors.
 - `Event` must have at least the properties `x`, `y` and `timeDelta`.
 
-`chameleon::ogarithmicDisplay` is associated with a `chameleon::LogarithmicDisplayRenderer` to handle OpenGL calls.
+`chameleon::LogarithmicDisplay` is associated with a `chameleon::LogarithmicDisplayRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
