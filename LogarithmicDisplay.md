@@ -66,6 +66,9 @@ namespace chameleon {
 
             /// triggerDraw triggers a draw.
             void triggerDraw();
+
+            /// updateDiscards updates the discards from a signal.
+            void updateDiscards(QVector2D discards);
     };
 }
 ```
