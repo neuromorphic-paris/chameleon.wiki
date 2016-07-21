@@ -44,10 +44,24 @@ namespace chameleon {
             template<typename Event>
             void push(Event event);
 
-        public slots:
+        signals:
 
             /// discardsChanged notifies a change in the discards.
-            void discardsChanged(QVector2D discards)
+            void discardsChanged(QVector2D discards);
+
+        public slots:
+
+            /// sync addapts the renderer to external changes.
+            void sync();
+
+            /// cleanup resets the renderer.
+            void cleanup();
+
+            /// triggerDraw triggers a draw.
+            void triggerDraw();
+
+            /// updateDiscards updates the discards from a signal.
+            void updateDiscards(QVector2D discards);
     };
 }
 ```
@@ -82,6 +96,7 @@ namespace chameleon {
             void push(Event event);
 
         signals:
+
             /// discardsChanged notifies a change in the discards.
             void discardsChanged(QVector2D discards);
 
