@@ -80,9 +80,5 @@ namespace chameleon {
 }
 ```
 
-- `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `decay` is the decay's time constant in microseconds.
-- `initialTimestamp` is the initial timestamp used to compute decays.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
-- `Event` must have at least the properties `x`, `y` and `isIncrease`.
