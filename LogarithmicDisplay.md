@@ -5,13 +5,19 @@ In header [&lt;tarsier/logarithmicDisplay.hpp&gt;](../blob/master/source/logarit
 ```cpp
 namespace chameleon {
     class ColorDisplay : public QQuickItem {
+    class LogarithmicDisplay : public QQuickItem {
         Q_OBJECT
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
         Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards)
-        Q_PROPERTY(QVector3D whiteTimeDeltas READ whiteTimeDeltas WRITE setWhiteTimeDeltas)
         Q_PROPERTY(float discardRatio READ discardRatio WRITE setDiscardRatio)
+        Q_PROPERTY(Colormap colormap READ colormap WRITE setColormap)
         public:
-            ColorDisplay();
+
+            /// Colormap defines the colormap used by the display.
+            enum Colormap {Grey, Heat};
+            Q_ENUM(Colormap)
+
+            LogarithmicDisplay();
 
             /// setCanvasSize defines the display size in pixels.
             /// The size will be passed to the openGL renderer, therefore it should only be set once.
@@ -27,12 +33,6 @@ namespace chameleon {
             /// discards returns the currently used discards.
             virtual QVector2D discards() const;
 
-            /// setWhiteTimeDeltas defines the time deltas associated with the camera white point.
-            virtual void setWhiteTimeDeltas(QVector3D whiteTimeDeltas);
-
-            /// whiteTimeDeltas returns the currently used whiteTimeDeltas.
-            virtual QVector3D whiteTimeDeltas() const;
-
             /// setDiscardRatio defines the discards ratio.
             /// The discards ratio should be set only once.
             virtual void setDiscardRatio(float discardRatio);
@@ -40,14 +40,26 @@ namespace chameleon {
             /// discardRatio returns the currently used discardRatio.
             virtual float discardRatio() const;
 
+            /// setColormap defines the colormap.
+            /// The colormap should be set only once.
+            virtual void setColormap(Colormap colormap);
+
+            /// colormap returns the currently used colormap.
+            virtual Colormap colormap() const;
+
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
 
-        public slots:
+        signals:
 
             /// discardsChanged notifies a change in the discards.
             void discardsChanged(QVector2D discards)
+
+        public slots:
+
+            /// sync addapts the renderer to external changes.
+            void sync();
     };
 }
 ```
