@@ -8,7 +8,7 @@ namespace chameleon {
         Q_OBJECT
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
         Q_PROPERTY(float decay READ decay WRITE setDecay)
-        Q_PROPERTY(float currentTimestamp READ currentTimestamp WRITE setCurrentTimestamp)
+        Q_PROPERTY(float initialTimestamp READ initialTimestamp WRITE setInitialTimestamp)
         public:
             ChangeDetectionDisplay();
 
@@ -26,12 +26,12 @@ namespace chameleon {
             /// decay returns the currently used decay.
             virtual float decay() const;
 
-            /// setCurrentTimestamp defines the initial timestamp.
-            /// The current timestamp will be passed to the openGL renderer, therefore it should only be set once.
-            virtual void setCurrentTimestamp(float currentTimestamp);
+            /// setInitialTimestamp defines the initial timestamp.
+            /// The initial timestamp will be passed to the openGL renderer, therefore it should only be set once.
+            virtual void setInitialTimestamp(float initialTimestamp);
 
-            /// currentTimestamp returns the initial timestamp.
-            virtual float currentTimestamp() const;
+            /// initialTimestamp returns the initial timestamp.
+            virtual float initialTimestamp() const;
 
             /// push adds an event to the display.
             template<typename Event>
@@ -53,7 +53,7 @@ namespace chameleon {
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
 - `decay` is the decay's time constant in microseconds.
-- `currentTimestamp` is the initial timestamp.
+- `initialTimestamp` is the initial timestamp.
 - `Event` must have at least the properties `x`, `y` and `isIncrease`.
 
 `chameleon::ChangeDetectionDisplay` is associated with a `chameleon::ChangeDetectionDisplayRenderer` to handle OpenGL calls.
@@ -63,7 +63,7 @@ namespace chameleon {
     class ChangeDetectionDisplayRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            ChangeDetectionDisplayRenderer(QSize canvasSize, float decay, float currentTimestamp = 0);
+            ChangeDetectionDisplayRenderer(QSize canvasSize, float decay, float initialTimestamp);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
@@ -82,7 +82,7 @@ namespace chameleon {
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
 - `decay` is the decay's time constant in microseconds.
-- `currentTimestamp` is the initial timestamp.
+- `initialTimestamp` is the initial timestamp.
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 - `Event` must have at least the properties `x`, `y` and `isIncrease`.
