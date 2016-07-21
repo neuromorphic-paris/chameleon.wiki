@@ -79,14 +79,14 @@ namespace chameleon {
 - `colormap` determines how exposure measurements are mapped to pixel colors.
 - `Event` must have at least the properties `x`, `y`, `red`, `green` and `blue`.
 
-`chameleon::ColorDisplay` is associated with a `chameleon::ColorDisplayRenderer` to handle OpenGL calls.
+`chameleon::ogarithmicDisplay` is associated with a `chameleon::LogarithmicDisplayRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
-    class ColorDisplayRenderer : public QObject, public QOpenGLFunctions {
+    class LogarithmicDisplayRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            ColorDisplayRenderer(QSize canvasSize, float discardRatio);
+            LogarithmicDisplayRenderer(QSize canvasSize, float discardRatio, std::size_t colormap);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
@@ -94,9 +94,6 @@ namespace chameleon {
             /// setDiscards defines the discards.
             /// If both the black and white discards are zero (default), the discards are computed automatically.
             virtual void setDiscards(QVector2D discards);
-
-            /// setWhiteTimeDeltas defines the time deltas associated with the camera white point.
-            virtual void setWhiteTimeDeltas(QVector3D whiteTimeDeltas);
 
             /// push adds an event to the display.
             template<typename Event>
