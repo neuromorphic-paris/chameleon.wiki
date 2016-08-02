@@ -10,6 +10,7 @@ namespace chameleon {
         Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards)
         Q_PROPERTY(QVector3D whiteTimeDeltas READ whiteTimeDeltas WRITE setWhiteTimeDeltas)
         Q_PROPERTY(float discardRatio READ discardRatio WRITE setDiscardRatio)
+        Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
             ColorDisplay();
 
@@ -40,6 +41,9 @@ namespace chameleon {
             /// discardRatio returns the currently used discardRatio.
             virtual float discardRatio() const;
 
+            /// paintArea returns the paint area in window coordinates.
+            virtual QRectF paintArea() const;
+
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
@@ -48,6 +52,9 @@ namespace chameleon {
 
             /// discardsChanged notifies a change in the discards.
             void discardsChanged(QVector2D discards);
+
+            /// paintAreaChanged notifies a paint area change.
+            void paintAreaChanged(QRectF paintArea);
 
         public slots:
 
