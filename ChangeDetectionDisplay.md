@@ -9,6 +9,7 @@ namespace chameleon {
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
         Q_PROPERTY(float decay READ decay WRITE setDecay)
         Q_PROPERTY(float initialTimestamp READ initialTimestamp WRITE setInitialTimestamp)
+        Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
             ChangeDetectionDisplay();
 
@@ -33,9 +34,17 @@ namespace chameleon {
             /// initialTimestamp returns the initial timestamp.
             virtual float initialTimestamp() const;
 
+            /// paintArea returns the paint area in window coordinates.
+            virtual QRectF paintArea() const;
+
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
+
+        signals:
+
+            /// paintAreaChanged notifies a paint area change.
+            void paintAreaChanged(QRectF paintArea);
 
         public slots:
 
