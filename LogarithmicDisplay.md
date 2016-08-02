@@ -11,6 +11,7 @@ namespace chameleon {
         Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards)
         Q_PROPERTY(float discardRatio READ discardRatio WRITE setDiscardRatio)
         Q_PROPERTY(Colormap colormap READ colormap WRITE setColormap)
+        Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
 
             /// Colormap defines the colormap used by the display.
@@ -47,6 +48,9 @@ namespace chameleon {
             /// colormap returns the currently used colormap.
             virtual Colormap colormap() const;
 
+            /// paintArea returns the paint area in window coordinates.
+            virtual QRectF paintArea() const;
+
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
@@ -55,6 +59,9 @@ namespace chameleon {
 
             /// discardsChanged notifies a change in the discards.
             void discardsChanged(QVector2D discards);
+
+            /// paintAreaChanged notifies a paint area change.
+            void paintAreaChanged(QRectF paintArea);
 
         public slots:
 
