@@ -1,6 +1,6 @@
 In header [&lt;tarsier/blobDisplay.hpp&gt;](../blob/master/source/blobDisplay.hpp).
 
-`chameleon::ChangeDetectionDisplay` displays gaussian blobs as ellipses.
+`chameleon::BlobDisplay` displays gaussian blobs as ellipses.
 
 ```cpp
 namespace chameleon {
