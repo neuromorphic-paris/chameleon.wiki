@@ -66,5 +66,5 @@ namespace chameleon {
 }
 ```
 
-- `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence is, the larger the ellipse is for a given blob. 
+- `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence is, the larger the ellipse will be for a given blob. 
 - `Blob` must have at least the properties `x`, `y`, `squaredSigmaX`, `sigmaXY` and `squaredSigmaY`.
