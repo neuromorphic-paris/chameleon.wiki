@@ -40,7 +40,7 @@ namespace chameleon {
 
         public slots:
 
-            /// sync addapts the renderer to external changes.
+            /// sync adapts the renderer to external changes.
             void sync();
 
             /// cleanup resets the renderer.
