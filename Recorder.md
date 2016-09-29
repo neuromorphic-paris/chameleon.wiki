@@ -60,7 +60,8 @@ namespace chameleon {
 
 - `interval` is the duration between two screenshots in microseconds.
 - `directory` is the path where screenshots will be saved as png images.
-- `initialTimestamp`
+- `initialTimestamp` is the timestamp used as time origin.
+- `timestamp` is the current timestamp in microseconds.
 
 `chameleon::Recorder` is associated with a `chameleon::RecorderRenderer` to handle OpenGL calls.
 
