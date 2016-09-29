@@ -1,4 +1,4 @@
-In header [&lt;tarsier/recorder.hpp&gt;](../blob/master/source/recorder.hpp).
+In header [&lt;chameleon/recorder.hpp&gt;](../blob/master/source/recorder.hpp).
 
 `chameleon::Recorder` takes screenshots of the window.
 
