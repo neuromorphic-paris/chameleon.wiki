@@ -1,4 +1,4 @@
-In header [&lt;tarsier/changeDetectionDisplay.hpp&gt;](../blob/master/source/changeDetectionDisplay.hpp).
+In header [&lt;chameleon/changeDetectionDisplay.hpp&gt;](../blob/master/source/changeDetectionDisplay.hpp).
 
 `chameleon::ChangeDetectionDisplay` displays a stream of DVS-like events.
 
