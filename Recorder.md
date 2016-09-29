@@ -59,9 +59,11 @@ namespace chameleon {
 ```
 
 - `interval` is the duration between two screenshots in microseconds.
-- `directory` is the path where screenshots will be saved as png images.
+- `directory` is the path of the directory inside which screenshots will be saved as indexed png images.
 - `initialTimestamp` is the timestamp used as time origin.
 - `timestamp` is the current timestamp in microseconds.
+
+Every time a render happens, the signal `rendered` is triggered. The recorder then enters a waiting state in which the function `push` does not return. The waiting state will not be exited until `acknowledgeRender` is called.
 
 `chameleon::Recorder` is associated with a `chameleon::RecorderRenderer` to handle OpenGL calls.
 
@@ -70,12 +72,18 @@ namespace chameleon {
     class BackgroundCleanerRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            BackgroundCleanerRenderer(QColor color);
+            RecorderRenderer();
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRect renderingArea, int windowHeight);
 
+            /// writeTo waits for a complete render, takes a screenshots and writes it to a file.
+            virtual void writeTo(QString filename);
+
         public slots:
+
+            /// beforeRenderingCallback is called when a rendering starts.
+            void beforeRenderingCallback();
 
             /// paint sends commands to the GPU.
             void paint();
@@ -85,3 +93,4 @@ namespace chameleon {
 
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
+- `filename` is the path of the image to save.
