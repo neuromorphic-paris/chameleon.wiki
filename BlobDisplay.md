@@ -1,4 +1,4 @@
-In header [&lt;tarsier/blobDisplay.hpp&gt;](../blob/master/source/blobDisplay.hpp).
+In header [&lt;chameleon/blobDisplay.hpp&gt;](../blob/master/source/blobDisplay.hpp).
 
 `chameleon::BlobDisplay` displays gaussian blobs as ellipses.
 
