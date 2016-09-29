@@ -82,7 +82,7 @@ namespace chameleon {
 
         public slots:
 
-            /// beforeRenderingCallback is called when a rendering starts.
+            /// beforeRenderingCallback must be called when a rendering starts.
             void beforeRenderingCallback();
 
             /// paint sends commands to the GPU.
