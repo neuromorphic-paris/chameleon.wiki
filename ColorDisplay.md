@@ -1,4 +1,4 @@
-In header [&lt;tarsier/colorDisplay.hpp&gt;](../blob/master/source/colorDisplay.hpp).
+In header [&lt;chameleon/colorDisplay.hpp&gt;](../blob/master/source/colorDisplay.hpp).
 
 `chameleon::ColorDisplay` displays a stream of color events.
 
