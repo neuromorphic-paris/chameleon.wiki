@@ -1,21 +1,42 @@
-In header [&lt;tarsier/backgroundCleaner.hpp&gt;](../blob/master/source/backgroundCleaner.hpp).
+In header [&lt;tarsier/recorder.hpp&gt;](../blob/master/source/recorder.hpp).
 
-`chameleon::BackgroundCleaner` is a clear component for the Chameleon library's displays. It fills the window with a color before drawing anything else. 
+`chameleon::Recorder` takes screenshots of the window.
 
 ```cpp
 namespace chameleon {
-    class BackgroundCleaner : public QQuickItem {
+    class Recorder : public QQuickItem {
         Q_OBJECT
-        Q_PROPERTY(QColor color READ color WRITE setColor)
+        Q_PROPERTY(unsigned int interval READ interval WRITE setInterval)
+        Q_PROPERTY(QString directory READ directory WRITE setDirectory)
+        Q_PROPERTY(int initialTimestamp READ initialTimestamp WRITE setInitialTimestamp)
         public:
-            BackgroundCleaner();
+            Recorder();
 
-            /// setColor defines the clear color.
-            /// The color will be passed to the openGL renderer, therefore it should only be set once.
-            virtual void setColor(QColor color);
+            /// setInterval defines the screenshots interval.
+            virtual void setInterval(unsigned int interval);
 
-            /// color returns the currently used color.
-            virtual QColor color() const;
+            /// interval returns the interval between two frames in microseconds.
+            virtual unsigned int interval() const;
+
+            /// setDirectory defines the directory for saving the screenshots.
+            virtual void setDirectory(QString directory);
+
+            /// directory returns the current directory for saving the screenshots.
+            virtual QString directory() const;
+
+            /// setInitialTimestamp defines the initial timestamp.
+            virtual void setInitialTimestamp(int initialTimestamp);
+
+            /// initialTimestamp returns the initial timestamp.
+            virtual int initialTimestamp() const;
+
+            /// push updates the recorder timestamp.
+            /// push must be called before pushing the associated event to the other displays.
+            virtual void push(int64_t timestamp);
+
+        signals:
+            /// rendered notifies a successful image save.
+            void rendered(unsigned int shotIndex, int timestamp);
 
         public slots:
 
@@ -27,13 +48,21 @@ namespace chameleon {
 
             /// triggerDraw triggers a draw.
             void triggerDraw();
+
+            /// acknowledgeRender resumes the event handling after a successful render.
+            void acknowledgeRender();
+
+            /// closing is called when the window is about to be closed.
+            void closing();
     };
 }
 ```
 
-- `color` is the color used to fill the window.
+- `interval` is the duration between two screenshots in microseconds.
+- `directory` is the path where screenshots will be saved as png images.
+- `initialTimestamp`
 
-`chameleon::BackgroundCleaner` is associated with a `chameleon::BackgroundCleanerRenderer` to handle OpenGL calls.
+`chameleon::Recorder` is associated with a `chameleon::RecorderRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
