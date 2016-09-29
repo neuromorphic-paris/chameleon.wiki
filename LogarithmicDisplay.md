@@ -1,4 +1,4 @@
-In header [&lt;tarsier/logarithmicDisplay.hpp&gt;](../blob/master/source/logarithmicDisplay.hpp).
+In header [&lt;chameleon/logarithmicDisplay.hpp&gt;](../blob/master/source/logarithmicDisplay.hpp).
 
 `chameleon::LogarithmicDisplay` displays a stream of color events.
 
