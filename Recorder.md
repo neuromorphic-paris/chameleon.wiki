@@ -59,7 +59,7 @@ namespace chameleon {
 ```
 
 - `interval` is the duration between two screenshots in microseconds.
-- `directory` is the path of the directory inside which screenshots will be saved as indexed png images.
+- `directory` is the path of the directory inside which screenshots will be saved as indexed png images. If `directory` is an empty string, the recording is disabled. This can be used to start and stop the recorder.
 - `initialTimestamp` is the timestamp used as time origin.
 - `timestamp` is the current timestamp in microseconds.
 
