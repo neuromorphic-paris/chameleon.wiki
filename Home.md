@@ -4,5 +4,5 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[BlobDisplay]]
 - [[ChangeDetectionDisplay]]
 - [[ColorDisplay]]
-- [[LogarithmicDisplay]]
 - [[FrameGenerator]]
+- [[LogarithmicDisplay]]
