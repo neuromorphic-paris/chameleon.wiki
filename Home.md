@@ -5,4 +5,4 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[ChangeDetectionDisplay]]
 - [[ColorDisplay]]
 - [[LogarithmicDisplay]]
-- [[Recorder]]
+- [[FrameGenerator]]
