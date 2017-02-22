@@ -22,8 +22,8 @@ namespace chameleon {
 
             LogarithmicDisplay();
 
-            /// setCanvasSize defines the display size in pixels.
-            /// The size will be passed to the openGL renderer, therefore it should only be set once.
+            /// setCanvasSize defines the display coordinates.
+            /// The canvas size will be passed to the openGL renderer, therefore it should only be set during qml construction.
             virtual void setCanvasSize(QSize canvasSize);
 
             /// canvasSize returns the currently used canvasSize.
