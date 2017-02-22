@@ -7,15 +7,17 @@ namespace chameleon {
     class ColorDisplay : public QQuickItem {
     class LogarithmicDisplay : public QQuickItem {
         Q_OBJECT
+        Q_INTERFACES(QQmlParserStatus)
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
-        Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards)
+        Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards NOTIFY discardsChanged)
         Q_PROPERTY(float discardRatio READ discardRatio WRITE setDiscardRatio)
         Q_PROPERTY(Colormap colormap READ colormap WRITE setColormap)
+        Q_PROPERTY(QColor backgroundColor READ backgroundColor WRITE setBackgroundColor)
         Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
 
             /// Colormap defines the colormap used by the display.
-            enum Colormap {Grey, Heat};
+            enum Colormap {grey, heat};
             Q_ENUM(Colormap)
 
             LogarithmicDisplay();
