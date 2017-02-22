@@ -37,18 +37,25 @@ namespace chameleon {
             virtual QVector2D discards() const;
 
             /// setDiscardRatio defines the discards ratio.
-            /// The discards ratio should be set only once.
+            /// The discards ratio will be passed to the openGL renderer, therefore it should only be set during qml construction.
             virtual void setDiscardRatio(float discardRatio);
 
             /// discardRatio returns the currently used discardRatio.
             virtual float discardRatio() const;
 
             /// setColormap defines the colormap.
-            /// The colormap should be set only once.
+            /// The colormap will be passed to the openGL renderer, therefore it should only be set during qml construction.
             virtual void setColormap(Colormap colormap);
 
             /// colormap returns the currently used colormap.
             virtual Colormap colormap() const;
+
+            /// setBackgroundColor defines the background color used to compensate the parent's shape.
+            /// The background color will be passed to the openGL renderer, therefore it should only be set during qml construction.
+            virtual void setBackgroundColor(QColor backgroundColor);
+
+            /// backgroundColor returns the currently used backgroundColor.
+            virtual QColor backgroundColor() const;
 
             /// paintArea returns the paint area in window coordinates.
             virtual QRectF paintArea() const;
@@ -56,6 +63,9 @@ namespace chameleon {
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
+
+            /// componentComplete is called when all the qml values are binded.
+            virtual void componentComplete();
 
         signals:
 
