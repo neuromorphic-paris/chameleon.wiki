@@ -58,7 +58,7 @@ namespace chameleon {
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
 - `backgroundColor` is the color used to fill the component's strip used to compensate for the parent shape.
-- `Event` must have at least the properties `x`, `y`, `red`, `green` and `blue`.
+- `Event` must have at least the properties `x`, `y`, `r`, `g` and `b`. The color components `r`, `g` and `b` must be in the range `[0, 1]`.
 
 `chameleon::ColorDisplay` is associated with a `chameleon::ColorDisplayRenderer` to handle OpenGL calls.
 
