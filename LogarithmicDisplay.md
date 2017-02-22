@@ -96,6 +96,7 @@ namespace chameleon {
 - `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
 - `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
 - `colormap` determines how exposure measurements are mapped to pixel colors.
+- `backgroundColor` is the color used to fill the component's strip used to compensate for the parent shape.
 - `Event` must have at least the properties `x`, `y` and `timeDelta`.
 
 `chameleon::LogarithmicDisplay` is associated with a `chameleon::LogarithmicDisplayRenderer` to handle OpenGL calls.
@@ -105,7 +106,7 @@ namespace chameleon {
     class LogarithmicDisplayRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            LogarithmicDisplayRenderer(QSize canvasSize, float discardRatio, std::size_t colormap);
+            LogarithmicDisplayRenderer(const QSize& canvasSize, const float& discardRatio, const std::size_t& colormap, const QColor& backgroundColor);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
