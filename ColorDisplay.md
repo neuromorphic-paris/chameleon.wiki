@@ -1,45 +1,31 @@
 In header [&lt;chameleon/colorDisplay.hpp&gt;](../blob/master/source/colorDisplay.hpp).
 
-`chameleon::ColorDisplay` displays a stream of color events.
+`chameleon::ColorDisplay` displays a stream of color events without tone-mapping.
 
 ```cpp
 namespace chameleon {
     class ColorDisplay : public QQuickItem {
         Q_OBJECT
+        Q_INTERFACES(QQmlParserStatus)
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
-        Q_PROPERTY(QVector2D discards READ discards WRITE setDiscards)
-        Q_PROPERTY(QVector3D whiteTimeDeltas READ whiteTimeDeltas WRITE setWhiteTimeDeltas)
-        Q_PROPERTY(float discardRatio READ discardRatio WRITE setDiscardRatio)
+        Q_PROPERTY(QColor backgroundColor READ backgroundColor WRITE setBackgroundColor)
         Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
             ColorDisplay();
 
-            /// setCanvasSize defines the display size in pixels.
-            /// The size will be passed to the openGL renderer, therefore it should only be set once.
+            /// setCanvasSize defines the display coordinates.
+            /// The canvas size will be passed to the openGL renderer, therefore it should only be set during qml construction.
             virtual void setCanvasSize(QSize canvasSize);
 
             /// canvasSize returns the currently used canvasSize.
             virtual QSize canvasSize() const;
 
-            /// setDiscards defines the discards.
-            /// If both the black and white discards are zero (default), the discards are computed automatically.
-            virtual void setDiscards(QVector2D discards);
+            /// setBackgroundColor defines the background color used to compensate the parent's shape.
+            /// The background color will be passed to the openGL renderer, therefore it should only be set during qml construction.
+            virtual void setBackgroundColor(QColor backgroundColor)
 
-            /// discards returns the currently used discards.
-            virtual QVector2D discards() const;
-
-            /// setWhiteTimeDeltas defines the time deltas associated with the camera white point.
-            virtual void setWhiteTimeDeltas(QVector3D whiteTimeDeltas);
-
-            /// whiteTimeDeltas returns the currently used whiteTimeDeltas.
-            virtual QVector3D whiteTimeDeltas() const;
-
-            /// setDiscardRatio defines the discards ratio.
-            /// The discards ratio should be set only once.
-            virtual void setDiscardRatio(float discardRatio);
-
-            /// discardRatio returns the currently used discardRatio.
-            virtual float discardRatio() const;
+            /// backgroundColor returns the currently used backgroundColor.
+            virtual QColor backgroundColor() const;
 
             /// paintArea returns the paint area in window coordinates.
             virtual QRectF paintArea() const;
@@ -48,10 +34,10 @@ namespace chameleon {
             template<typename Event>
             void push(Event event);
 
-        signals:
+            /// componentComplete is called when all the qml values are binded.
+            virtual void componentComplete();
 
-            /// discardsChanged notifies a change in the discards.
-            void discardsChanged(QVector2D discards);
+        signals:
 
             /// paintAreaChanged notifies a paint area change.
             void paintAreaChanged(QRectF paintArea);
@@ -66,17 +52,11 @@ namespace chameleon {
 
             /// triggerDraw triggers a draw.
             void triggerDraw();
-
-            /// updateDiscards updates the discards from a signal.
-            void updateDiscards(QVector2D discards);
     };
 }
 ```
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
-- `whiteTimeDeltas` are the exposure measurements corresponding to a white scene.
-- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
 - `Event` must have at least the properties `x`, `y`, `red`, `green` and `blue`.
 
 `chameleon::ColorDisplay` is associated with a `chameleon::ColorDisplayRenderer` to handle OpenGL calls.
@@ -86,26 +66,14 @@ namespace chameleon {
     class ColorDisplayRenderer : public QObject, public QOpenGLFunctions {
         Q_OBJECT
         public:
-            ColorDisplayRenderer(QSize canvasSize, float discardRatio);
+            ColorDisplayRenderer(const QSize& canvasSize, const QColor& backgroundColor);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
-
-            /// setDiscards defines the discards.
-            /// If both the black and white discards are zero (default), the discards are computed automatically.
-            virtual void setDiscards(QVector2D discards);
-
-            /// setWhiteTimeDeltas defines the time deltas associated with the camera white point.
-            virtual void setWhiteTimeDeltas(QVector3D whiteTimeDeltas);
+            virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
 
             /// push adds an event to the display.
             template<typename Event>
             void push(Event event);
-
-        signals:
-
-            /// discardsChanged notifies a change in the discards.
-            void discardsChanged(QVector2D discards);
 
         public slots:
 
