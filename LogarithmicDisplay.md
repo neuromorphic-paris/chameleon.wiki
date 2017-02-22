@@ -121,7 +121,7 @@ namespace chameleon {
 
         signals:
             /// discardsChanged notifies a change in the discards.
-            void discardsChanged(QVector2D discards);
+            void discardsChanged(const QVector2D& discards);
 
         public slots:
 
