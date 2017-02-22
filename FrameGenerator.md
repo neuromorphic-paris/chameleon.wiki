@@ -41,7 +41,7 @@ namespace chameleon {
             FrameGeneratorRenderer();
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(QRect renderingArea, int windowHeight);
+            virtual void setRenderingArea(const QRect& captureArea, const int& windowHeight);
 
             /// saveFrameTo waits for a complete render, takes a screenshots and writes it to a file.
             virtual void saveFrameTo(const QString& filename);
@@ -60,6 +60,6 @@ namespace chameleon {
 }
 ```
 
-- `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
+- `captureArea` is the rectangle to turn into a frame, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 - `filename` is the path of the image to save.
