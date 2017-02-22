@@ -5,4 +5,5 @@ The following pages contain the documentation, meant for advanced users looking 
 - [[ChangeDetectionDisplay]]
 - [[ColorDisplay]]
 - [[FrameGenerator]]
+- [[GreyDisplay]]
 - [[LogarithmicDisplay]]
