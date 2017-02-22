@@ -109,7 +109,7 @@ namespace chameleon {
             LogarithmicDisplayRenderer(const QSize& canvasSize, const float& discardRatio, const std::size_t& colormap, const QColor& backgroundColor);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
+            virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
 
             /// setDiscards defines the discards.
             /// If both the black and white discards are zero (default), the discards are computed automatically.
@@ -131,5 +131,6 @@ namespace chameleon {
 }
 ```
 
-- `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
+- `clearArea` is the rectangle in which the display must be drawn, in screen coordinates.
+- `paintArea` is the rectangle inside clearArea in which the events will actually be drawn. `paintArea` has the same shape (ratio of width over height) as `canvasSize`.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
