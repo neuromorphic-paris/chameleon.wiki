@@ -60,6 +60,8 @@ namespace chameleon {
 - `renderingArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 
+A typical qml instantiation has the following syntax:
+
 ```qml
     BlobDisplay {
         color: "#000000" // optional, defaults to "#000000"
