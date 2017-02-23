@@ -102,7 +102,7 @@ A typical qml instantiation has the following syntax:
 ```qml
     ChangeDetectionDisplay {
         canvasSize: "304x240" // required
-        decay: 1e5 // optionnel, defaults to 1e5
-        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+        decay: 1e5 // optional, defaults to 1e5
+        backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
