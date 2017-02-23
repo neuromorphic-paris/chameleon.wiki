@@ -98,6 +98,7 @@ namespace chameleon {
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 
 A typical qml instantiation has the following syntax:
+
 ```qml
     ChangeDetectionDisplay {
         canvasSize: "304x240" // required
