@@ -140,8 +140,8 @@ A typical qml instantiation has the following syntax:
 ```qml
     LogarithmicDisplay {
         canvasSize: "304x240" // required
-        discards: Qt.vector2d(0, 0) // optionnal, defaults to Qt.vector2d(0, 0)
-        discardRatio: 0.01 // optionnal, defaults to 0.01 
-        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+        discards: Qt.vector2d(0, 0) // optional, defaults to Qt.vector2d(0, 0)
+        discardRatio: 0.01 // optional, defaults to 0.01 
+        backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
