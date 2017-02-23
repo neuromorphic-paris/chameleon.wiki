@@ -63,3 +63,7 @@ namespace chameleon {
 - `captureArea` is the rectangle to turn into a frame, in screen coordinates.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 - `filename` is the path of the image to save.
+
+```qml
+    FrameGenerator {}
+```
