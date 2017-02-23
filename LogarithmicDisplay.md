@@ -93,8 +93,8 @@ namespace chameleon {
 ```
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `discards` contains the black discard and the white discard (exposure measurement saturation boundaries).
-- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards.
+- `discards` contains the black discard and the white discard (exposure measurement saturation boundaries). Setting both the black and white discards to zero switches on the discards auto-computation.
+- `discardRatio` is the relative amount of extremum values removed before the auto-computation of the discards (used only if both the black and white discards are zero).
 - `colormap` determines how exposure measurements are mapped to pixel colors.
 - `backgroundColor` is the color used to fill the component's strip used to compensate for the parent shape.
 - `Event` must have at least the properties `x`, `y` and `timeDelta`.
@@ -134,3 +134,14 @@ namespace chameleon {
 - `clearArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `paintArea` is the rectangle inside clearArea in which the events will actually be drawn. `paintArea` has the same shape (ratio of width over height) as `canvasSize`.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
+
+A typical qml instantiation has the following syntax:
+
+```qml
+    LogarithmicDisplay {
+        canvasSize: "304x240" // required
+        discards: Qt.vector2d(0, 0) // optionnal, defaults to Qt.vector2d(0, 0)
+        discardRatio: 0.01 // optionnal, defaults to 0.01 
+        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+    }
+```
