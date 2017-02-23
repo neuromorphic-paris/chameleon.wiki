@@ -64,6 +64,8 @@ namespace chameleon {
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 - `filename` is the path of the image to save.
 
+A typical qml instantiation has the following syntax:
+
 ```qml
     FrameGenerator {}
 ```
