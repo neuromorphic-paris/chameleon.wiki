@@ -93,6 +93,6 @@ A typical qml instantiation has the following syntax:
 ```qml
     ColorDisplay {
         canvasSize: "304x240" // required
-        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+        backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
