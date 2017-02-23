@@ -63,7 +63,7 @@ namespace chameleon {
 A typical qml instantiation has the following syntax:
 
 ```qml
-    BlobDisplay {
+    BackgroundCleaner {
         color: "#000000" // optional, defaults to "#000000"
     }
 ```
