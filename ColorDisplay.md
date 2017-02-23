@@ -87,3 +87,12 @@ namespace chameleon {
 - `clearArea` is the rectangle in which the display must be drawn, in screen coordinates.
 - `paintArea` is the rectangle inside clearArea in which the events will actually be drawn. `paintArea` has the same shape (ratio of width over height) as `canvasSize`.
 - `windowHeight` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
+
+A typical qml instantiation has the following syntax:
+
+```qml
+    ColorDisplay {
+        canvasSize: "304x240" // required
+        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+    }
+```
