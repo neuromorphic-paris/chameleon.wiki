@@ -68,3 +68,11 @@ namespace chameleon {
 
 - `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence is, the larger the ellipse will be for a given blob. 
 - `Blob` must have at least the properties `x`, `y`, `squaredSigmaX`, `sigmaXY` and `squaredSigmaY`.
+
+```qml
+    ChangeDetectionDisplay {
+        canvasSize: "304x240" // required
+        decay: 1e5 // optionnel, defaults to 1e5
+        backgroundColor: "#000000" // optionnal, defaults to "#000000"
+    }
+```
