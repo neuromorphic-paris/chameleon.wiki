@@ -4,7 +4,7 @@ In header [&lt;chameleon/changeDetectionDisplay.hpp&gt;](../blob/master/source/c
 
 ```cpp
 namespace chameleon {
-    class ChangeDetectionDisplay : public QQuickItem {
+    class ChangeDetectionDisplay : public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         Q_INTERFACES(QQmlParserStatus)
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
