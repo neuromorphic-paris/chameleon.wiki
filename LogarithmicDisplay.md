@@ -103,7 +103,7 @@ namespace chameleon {
 
 ```cpp
 namespace chameleon {
-    class LogarithmicDisplayRenderer : public QObject, public QOpenGLFunctions {
+    class LogarithmicDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
             LogarithmicDisplayRenderer(const QSize& canvasSize, const float& discardRatio, const std::size_t& colormap, const QColor& backgroundColor);
