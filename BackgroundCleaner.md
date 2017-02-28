@@ -41,7 +41,7 @@ namespace chameleon {
 
 ```cpp
 namespace chameleon {
-    class BackgroundCleanerRenderer : public QObject, public QOpenGLFunctions {
+    class BackgroundCleanerRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
             BackgroundCleanerRenderer(const QColor& color);
