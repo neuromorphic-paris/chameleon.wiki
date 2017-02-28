@@ -35,7 +35,7 @@ namespace chameleon {
 
 ```cpp
 namespace chameleon {
-    class FrameGeneratorRenderer : public QObject, public QOpenGLFunctions {
+    class FrameGeneratorRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
             FrameGeneratorRenderer();
