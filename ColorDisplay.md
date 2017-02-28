@@ -64,7 +64,7 @@ namespace chameleon {
 
 ```cpp
 namespace chameleon {
-    class ColorDisplayRenderer : public QObject, public QOpenGLFunctions {
+    class ColorDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
             ColorDisplayRenderer(const QSize& canvasSize, const QColor& backgroundColor);
