@@ -64,18 +64,18 @@ namespace chameleon {
 ```
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
-- `lengthToSpeedRatio` is the conversion ratio from speeds in pixels per microseconds to arrow lengths in pixels. As an example, with `lengthToSpeedRatio` set to `50000` (its default value), a `100 px/s` speed (`1e-6 px/μs`) will be represented by a 5 pixels long arrow.
+- `lengthToSpeedRatio` is the conversion ratio from speeds in pixels per microseconds to arrow lengths in pixels. As an example, with `lengthToSpeedRatio` set to `50000` (its default value), a 100 px/s speed (1e-6 px/μs) will be represented by a 5 pixels long arrow.
 - `decay` is the decay's time constant in microseconds.
 - `Event` must have at least the properties `x`, `y`, `vx` and `vy`, where `vx` and `vy` are the flow speed alongside the x and y axis in pixels per microsecond.
 
-`chameleon::ChangeDetectionDisplay` is associated with a `chameleon::ChangeDetectionDisplayRenderer` to handle OpenGL calls.
+`chameleon::FlowDisplay` is associated with a `chameleon::FlowDisplayRenderer` to handle OpenGL calls.
 
 ```cpp
 namespace chameleon {
-    class ChangeDetectionDisplayRenderer : public QObject, public QOpenGLFunctions {
+    class FlowRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            ChangeDetectionDisplayRenderer(const QSize& canvasSize, const float& decay, const QColor& backgroundColor);
+            FlowDisplayRenderer(const QSize& canvasSize, const float& lengthToSpeedRatio, const float& decay);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(const QRectF& clearArea, const QRectF& paintArea, const int& windowHeight);
@@ -99,9 +99,9 @@ namespace chameleon {
 A typical qml instantiation has the following syntax:
 
 ```qml
-    ChangeDetectionDisplay {
+    FlowDisplay {
         canvasSize: "304x240" // required
+        lengthToSpeedRatio: 50000 // optional, defaults to 50000
         decay: 1e5 // optional, defaults to 1e5
-        backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
