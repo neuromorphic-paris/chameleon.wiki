@@ -17,7 +17,7 @@ namespace chameleon {
         public:
 
             /// Colormap defines the colormap used by the display.
-            enum Colormap {grey, heat};
+            enum Colormap {Grey, Heat, Jet};
             Q_ENUM(Colormap)
 
             LogarithmicDisplay();
@@ -142,7 +142,7 @@ A typical qml instantiation has the following syntax:
         canvasSize: "304x240" // required
         discards: Qt.vector2d(0, 0) // optional, defaults to Qt.vector2d(0, 0)
         discardRatio: 0.01 // optional, defaults to 0.01 
-        colormap: LogarithmicDisplay.grey // optional, defaults to LogarithmicDisplay.grey
+        colormap: LogarithmicDisplay.Grey // optional, defaults to LogarithmicDisplay.Grey
         backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
