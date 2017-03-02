@@ -4,7 +4,6 @@ In header [&lt;chameleon/logarithmicDisplay.hpp&gt;](../blob/master/source/logar
 
 ```cpp
 namespace chameleon {
-    class ColorDisplay : public QQuickItem {
     class LogarithmicDisplay : public QQuickItem {
         Q_OBJECT
         Q_INTERFACES(QQmlParserStatus)
