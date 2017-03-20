@@ -103,7 +103,14 @@ namespace chameleon {
     class ChangeDetectionDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            ChangeDetectionDisplayRenderer(const QSize& canvasSize, const float& decay, const QColor& backgroundColor);
+            ChangeDetectionDisplayRenderer(
+                const QSize& canvasSize, 
+                const float& decay, 
+                const QColor& increaseColor,
+                const QColor& idleColor,
+                const QColor& decreaseColor,
+                const QColor& backgroundColor
+            );
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(const QRectF& clearArea, const QRectF& paintArea, const int& windowHeight);
@@ -130,6 +137,9 @@ A typical qml instantiation has the following syntax:
     ChangeDetectionDisplay {
         canvasSize: "304x240" // required
         decay: 1e5 // optional, defaults to 1e5
+        increaseColor: "#ffffff" // optional, defaults to "#ffffff"
+        idleColor: "#808080" // optional, defaults to "#808080"
+        decreaseColor: "#000000" // optional, defaults to "#000000"
         backgroundColor: "#000000" // optional, defaults to "#000000"
     }
 ```
