@@ -9,6 +9,9 @@ namespace chameleon {
         Q_INTERFACES(QQmlParserStatus)
         Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
         Q_PROPERTY(float decay READ decay WRITE setDecay)
+        Q_PROPERTY(QColor increaseColor READ increaseColor WRITE setIncreaseColor)
+        Q_PROPERTY(QColor idleColor READ idleColor WRITE setIdleColor)
+        Q_PROPERTY(QColor decreaseColor READ decreaseColor WRITE setDecreaseColor)
         Q_PROPERTY(QColor backgroundColor READ backgroundColor WRITE setBackgroundColor)
         Q_PROPERTY(QRectF paintArea READ paintArea)
         public:
@@ -27,6 +30,27 @@ namespace chameleon {
 
             /// decay returns the currently used decay.
             virtual float decay() const;
+
+            /// setIncreaseColor defines the color used to represent increasing light.
+            /// The increase color will be passed to the openGL renderer, therefore it should only be set during qml construction.
+            virtual void setIncreaseColor(QColor increaseColor);
+
+            /// increaseColor returns the currently used increaseColor.
+            virtual QColor increaseColor() const;
+
+            /// setIdleColor defines the color used to represent idle pixels.
+            /// The idle color will be passed to the openGL renderer, therefore it should only be set during qml construction.
+            virtual void setIdleColor(QColor idleColor);
+
+            /// idleColor returns the currently used idleColor.
+            virtual QColor idleColor() const;
+
+            /// setDecreaseColor defines the color used to represent decreasing light.
+            /// The decrease color will be passed to the openGL renderer, therefore it should only be set during qml construction.
+            virtual void setDecreaseColor(QColor decreaseColor);
+
+            /// decreaseColor returns the currently used decreaseColor.
+            virtual QColor decreaseColor() const;
 
             /// setBackgroundColor defines the background color used to compensate the parent's shape.
             /// The background color will be passed to the openGL renderer, therefore it should only be set during qml construction.
@@ -66,6 +90,9 @@ namespace chameleon {
 
 - `canvasSize` is the pixel array size. As an example, if `x` is in the range `[0, 303]` and `y` is in the range `[0, 239]`, `canvasSize` must be `QSize(304, 240)`.
 - `decay` is the decay's time constant in microseconds.
+- `increaseColor` is the color used to represent increasing light. An exponential decay is used as weight to linearly combine `increaseColor` and `idleColor` on pixels which last event is a light increase.
+- `idleColor` is the color used to represent idle pixels.
+- `decreaseColor` is the color used to represent decreasing light. An exponential decay is used as weight to linearly combine `decreaseColor` and `idleColor` on pixels which last event is a light decrease.
 - `backgroundColor` is the color used to fill the component's strip used to compensate for the parent shape.
 - `Event` must have at least the properties `x`, `y` and `isIncrease`.
 
