@@ -104,16 +104,16 @@ namespace chameleon {
         Q_OBJECT
         public:
             ChangeDetectionDisplayRenderer(
-                const QSize& canvasSize, 
-                const float& decay, 
-                const QColor& increaseColor,
-                const QColor& idleColor,
-                const QColor& decreaseColor,
-                const QColor& backgroundColor
+                QSize canvasSize, 
+                float decay, 
+                QColor increaseColor,
+                QColor idleColor,
+                QColor decreaseColor,
+                QColor backgroundColor
             );
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRectF& clearArea, const QRectF& paintArea, const int& windowHeight);
+            virtual void setRenderingArea(QRectF clearArea, QRectF paintArea, int windowHeight);
 
             /// push adds an event to the display.
             template<typename Event>
