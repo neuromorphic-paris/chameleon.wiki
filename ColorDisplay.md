@@ -67,10 +67,10 @@ namespace chameleon {
     class ColorDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            ColorDisplayRenderer(const QSize& canvasSize, const QColor& backgroundColor);
+            ColorDisplayRenderer(QSize canvasSize, QColor backgroundColor);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
+            virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
 
             /// push adds an event to the display.
             template<typename Event>
