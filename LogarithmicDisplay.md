@@ -105,7 +105,7 @@ namespace chameleon {
     class LogarithmicDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            LogarithmicDisplayRenderer(const QSize& canvasSize, const float& discardRatio, const std::size_t& colormap, const QColor& backgroundColor);
+            LogarithmicDisplayRenderer(QSize canvasSize, float discardRatio, std::size_t colormap, QColor backgroundColor);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
