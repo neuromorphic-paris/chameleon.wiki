@@ -44,10 +44,10 @@ namespace chameleon {
     class BackgroundCleanerRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            BackgroundCleanerRenderer(const QColor& color);
+            BackgroundCleanerRenderer(QColor color);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
+            virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
 
         public slots:
 
