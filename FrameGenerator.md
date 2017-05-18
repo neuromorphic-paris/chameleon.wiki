@@ -41,7 +41,7 @@ namespace chameleon {
             FrameGeneratorRenderer();
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRect& captureArea, const int& windowHeight);
+            virtual void setRenderingArea(QRect captureArea, int windowHeight);
 
             /// saveFrameTo waits for a complete render, takes a screenshots and writes it to a file.
             virtual void saveFrameTo(const QString& filename);
