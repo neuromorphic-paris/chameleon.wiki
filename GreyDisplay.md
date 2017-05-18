@@ -67,7 +67,7 @@ namespace chameleon {
     class GreyDisplayRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            GreyDisplayRenderer(const QSize& canvasSize, const QColor& backgroundColor);
+            GreyDisplayRenderer(QSize canvasSize, QColor backgroundColor);
 
             /// setRenderingArea defines the rendering area.
             virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
