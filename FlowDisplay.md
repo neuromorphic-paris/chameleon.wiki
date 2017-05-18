@@ -75,10 +75,10 @@ namespace chameleon {
     class FlowRenderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-            FlowDisplayRenderer(const QSize& canvasSize, const float& lengthToSpeedRatio, const float& decay);
+            FlowDisplayRenderer(QSize canvasSize, float lengthToSpeedRatio, float decay);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRectF& clearArea, const QRectF& paintArea, const int& windowHeight);
+            virtual void setRenderingArea(QRectF clearArea, QRectF paintArea, int windowHeight);
 
             /// push adds an event to the display.
             template<typename Event>
