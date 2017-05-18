@@ -46,19 +46,19 @@ namespace chameleon {
 
             /// promoteBlob adds a blob to the display or shows a hidden blob.
             template <typename Blob>
-            void promoteBlob(std::size_t id, const Blob& blob);
+            void promoteBlob(std::size_t id, Blob blob);
 
             /// updateBlob changes a visible blob.
             template <typename Blob>
-            void updateBlob(std::size_t id, const Blob& blob);
+            void updateBlob(std::size_t id, Blob blob);
 
             /// demoteBlob hides a blob while keeping its data.
             template <typename Blob>
-            void demoteBlob(std::size_t id, const Blob& blob);
+            void demoteBlob(std::size_t id, Blob blob);
 
             /// deleteBlob removes a blob from the display.
             template <typename Blob>
-            void deleteBlob(std::size_t id, const Blob&);
+            void deleteBlob(std::size_t id, Blob);
 
             /// paint is called by the render thread when drawing is required.
             virtual void paint(QPainter* painter);
