@@ -108,7 +108,7 @@ namespace chameleon {
             LogarithmicDisplayRenderer(QSize canvasSize, float discardRatio, std::size_t colormap, QColor backgroundColor);
 
             /// setRenderingArea defines the rendering area.
-            virtual void setRenderingArea(const QRectF& renderingArea, const int& windowHeight);
+            virtual void setRenderingArea(QRectF renderingArea, int windowHeight);
 
             /// setDiscards defines the discards.
             /// If both the black and white discards are zero (default), the discards are computed automatically.
@@ -120,7 +120,7 @@ namespace chameleon {
 
         signals:
             /// discardsChanged notifies a change in the discards.
-            void discardsChanged(const QVector2D& discards);
+            void discardsChanged(QVector2D discards);
 
         public slots:
 
