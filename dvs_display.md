@@ -147,7 +147,7 @@ A typical QML instantiation has the following syntax:
 
 ```qml
 DvsDisplay {
-    canvas_size: "304x240" // required
+    canvas_size: "320x240" // required
     decay: 1e5 // optional, defaults to 1e5
     increase_color: "#ffffff" // optional, defaults to "#ffffff"
     idle_color: "#808080" // optional, defaults to "#808080"
