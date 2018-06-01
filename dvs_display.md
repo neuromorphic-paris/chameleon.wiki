@@ -98,7 +98,7 @@ namespace chameleon {
 ```
 
 - `canvas_size` is the pixel array size. As an example, if `x` is in the range `[0, 319]` and `y` is in the range `[0, 239]`, `canvas_size` must be `QSize(320, 240)`.
-- `decay` is the decay's time constant in microseconds.
+- `decay` is the exponential decay's time constant in microseconds.
 - `increase_color` is the color used to represent increasing light. An exponential decay is used as weight to linearly combine `increase_color` and `idle_color` on pixels where the last event is a light increase.
 - `idle_color` is the color used to represent idle pixels.
 - `decrease_color` is the color used to represent decreasing light. An exponential decay is used as weight to linearly combine `decrease_color` and `idle_color` on pixels where the last event is a light decrease.
