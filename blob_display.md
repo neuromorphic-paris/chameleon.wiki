@@ -1,4 +1,4 @@
-In header ["../third_party/chameleon/source/blob_display.hpp"]
+In header ["../third_party/chameleon/source/blob_display.hpp"](../blob/master/source/blob_display.hpp).
 
 `chameleon::blob_display` displays gaussian blobs as ellipses.
 
