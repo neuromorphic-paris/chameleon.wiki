@@ -1,79 +1,76 @@
-In header [&lt;chameleon/blobDisplay.hpp&gt;](../blob/master/source/blobDisplay.hpp).
+In header ["../third_party/chameleon/source/blob_display.hpp"]
 
-`chameleon::BlobDisplay` displays gaussian blobs as ellipses.
+`chameleon::blob_display` displays gaussian blobs as ellipses.
 
 ```cpp
 namespace chameleon {
-    class ChangeDetectionDisplay : public QQuickItem {
+    class blob_display : public QQuickItem {
         Q_OBJECT
-        Q_PROPERTY(QSize canvasSize READ canvasSize WRITE setCanvasSize)
-        Q_PROPERTY(QColor strokeColor READ strokeColor WRITE setStrokeColor)
-        Q_PROPERTY(qreal strokeThickness READ strokeThickness WRITE setStrokeThickness)
-        Q_PROPERTY(QColor fillColor READ fillColor WRITE setFillColor)
-        Q_PROPERTY(qreal confidence READ confidence WRITE setConfidence)
+        Q_PROPERTY(QSize canvas_size READ canvas_size WRITE set_canvas_size)
+        Q_PROPERTY(QColor stroke_color READ stroke_color WRITE set_stroke_color)
+        Q_PROPERTY(qreal stroke_thickness READ stroke_thickness WRITE set_stroke_thickness)
+        Q_PROPERTY(QColor fill_color READ fill_color WRITE fill_color)
+        Q_PROPERTY(qreal confidence READ confidence WRITE set_confidence)
         public:
-            BlobDisplay(QQuickItem* parent = nullptr);
+        blob_display(QQuickItem* parent = nullptr);
 
-            /// setCanvasSize defines the display coordinates.
-            virtual void setCanvasSize(QSize canvasSize);
+        /// set_canvas_size defines the display coordinates.
+        virtual void set_canvas_size(QSize canvas_size);
 
-            /// canvasSize returns the currently used canvasSize.
-            virtual QSize canvasSize() const;
+        /// canvas_size returns the currently used canvas_size.
+        virtual QSize canvas_size() const;
 
-            /// setStrokeColor defines the stroke color for the blobs.
-            virtual void setStrokeColor(QColor color);
+        /// set_stroke_color defines the stroke color for the blobs.
+        virtual void set_stroke_color(QColor color);
 
-            /// strokeColor returns the currently used stroke color.
-            virtual QColor strokeColor() const;
+        /// stroke_color returns the currently used stroke color.
+        virtual QColor stroke_color() const;
 
-            /// setStrokeThickness defines the stroke thickness for the blobs.
-            virtual void setStrokeThickness(qreal thickness);
+        /// set_stroke_thickness defines the stroke thickness for the blobs.
+        virtual void set_stroke_thickness(qreal thickness);
 
-            /// strokeThickness returns the currently used stroke thickness.
-            virtual qreal strokeThickness() const;
+        /// stroke_thickness returns the currently used stroke thickness.
+        virtual qreal stroke_thickness() const;
 
-            /// setFillColor defines the fill color for the blobs.
-            virtual void setFillColor(QColor color);
+        /// set_fill_color defines the fill color for the blobs.
+        virtual void set_fill_color(QColor color);
 
-            /// fillColor returns the currently used fill color.
-            virtual QColor fillColor() const;
+        /// fill_color returns the currently used fill color.
+        virtual QColor fill_color() const;
 
-            /// setConfidence defines the confidence level for gaussian representation.
-            virtual void setConfidence(qreal confidence);
+        /// set_confidence defines the confidence level for gaussian representation.
+        virtual void set_confidence(qreal confidence);
 
-            /// confidence returns the currently used confidence level.
-            virtual qreal confidence() const;
+        /// confidence returns the currently used confidence level.
+        virtual qreal confidence() const;
 
-            /// promoteBlob adds a blob to the display or shows a hidden blob.
-            template <typename Blob>
-            void promoteBlob(std::size_t id, Blob blob);
+        /// insert displays a blob, which can be updated later on using its id.
+        template <typename Blob>
+        void insert(std::size_t id, Blob blob);
 
-            /// updateBlob changes a visible blob.
-            template <typename Blob>
-            void updateBlob(std::size_t id, Blob blob);
+        /// update modifies the parameters of an existing blob.
+        template <typename Blob>
+        void update(std::size_t id, Blob blob);
 
-            /// demoteBlob hides a blob while keeping its data.
-            template <typename Blob>
-            void demoteBlob(std::size_t id, Blob blob);
+        /// erase removes an existing blob.
+        virtual void erase(std::size_t id);
 
-            /// deleteBlob removes a blob from the display.
-            template <typename Blob>
-            void deleteBlob(std::size_t id, Blob);
-
-            /// paint is called by the render thread when drawing is required.
-            virtual void paint(QPainter* painter);
+        /// paint is called by the render thread when drawing is required.
+        virtual void paint(QPainter* painter) override;
     };
 }
 ```
 
-- `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence is, the larger the ellipse will be for a given blob. 
-- `Blob` must have at least the properties `x`, `y`, `squaredSigmaX`, `sigmaXY` and `squaredSigmaY`.
+- `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence, the larger the ellipse for a given blob. 
+- `Blob` must have at least the properties `x`, `y`, `sigma_x_squared`, `sigma_xy` and `sigma_y_squared`.
+
+A typical QML instantiation has the following syntax:
 
 ```qml
-    BlobDisplay {
-        canvasSize: "304x240" // required
-        strokeColor: "#000000" // optional, defaults to "#000000"
-        strokeThickness: 1 // optional, defaults to 1
-        fillColor: "#00000000" /// optional, defaults to "#00000000" (transparent)
-    }
+blob_display {
+    canvas_size: "320x240" // required
+    stroke_color: "#000000" // optional, defaults to "#000000"
+    stroke_thickness: 1 // optional, defaults to 1
+    fill_color: "#00000000" /// optional, defaults to "#00000000" (transparent)
+}
 ```
