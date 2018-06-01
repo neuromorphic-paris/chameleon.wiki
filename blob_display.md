@@ -67,7 +67,7 @@ namespace chameleon {
 A typical QML instantiation has the following syntax:
 
 ```qml
-blob_display {
+BlobDisplay {
     canvas_size: "320x240" // required
     stroke_color: "#000000" // optional, defaults to "#000000"
     stroke_thickness: 1 // optional, defaults to 1
