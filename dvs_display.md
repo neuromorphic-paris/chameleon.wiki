@@ -104,6 +104,7 @@ namespace chameleon {
 - `decrease_color` is the color used to represent decreasing light. An exponential decay is used as weight to linearly combine `decrease_color` and `idle_color` on pixels where the last event is a light decrease.
 - `background_color` is the color used to fill the component's strips used to compensate for the parent shape.
 - `Event` must have at least the properties `t`, ``x`, `y` and `is_increase`.
+- `begin` and `end` are the begin and past-the-end iterators to a range of `canvas_size.width() * canvas_size.height()` objects with at least the properties `t` and `is_increase`. The object associated with the pixel at coordinates `[x, y]` must be at the index `x + y * canvas_size.width()` in the range.
 - `paint_area` is the rectangle in which the events will actually be drawn. `paint_area` has the same shape (ratio of width over height) as `canvas_size`.
 
 `chameleon::dvs_display` is associated with a `chameleon::dvs_display_renderer` to handle OpenGL calls.
