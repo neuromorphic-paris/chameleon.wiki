@@ -63,6 +63,7 @@ namespace chameleon {
 
 - `confidence` is the confidence level used to compute an ellipse from a blob. The larger the confidence, the larger the ellipse for a given blob. 
 - `Blob` must have at least the properties `x`, `y`, `sigma_x_squared`, `sigma_xy` and `sigma_y_squared`.
+- `id` uniquely identifies a blob. An error is thrown if `insert` is called with an already registered id, or if `update` or `erase` is called with an unknown id.
 
 A typical QML instantiation has the following syntax:
 
