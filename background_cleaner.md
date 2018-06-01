@@ -57,10 +57,10 @@ namespace chameleon {
 - `clear_area` is the rectangle to fill with a color, in screen coordinates.
 - `window_height` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 
-A typical qml instantiation has the following syntax:
+A typical QML instantiation has the following syntax:
 
 ```qml
-    BackgroundCleaner {
-        color: "#000000" // optional, defaults to "#000000"
-    }
+BackgroundCleaner {
+    color: "#000000" // optional, defaults to "#000000"
+}
 ```
