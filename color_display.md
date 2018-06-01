@@ -104,12 +104,8 @@ namespace chameleon {
 A typical QML instantiation has the following syntax:
 
 ```qml
-DvsDisplay {
+ColorDisplay {
     canvas_size: "320x240" // required
-    decay: 1e5 // optional, defaults to 1e5
-    increase_color: "#ffffff" // optional, defaults to "#ffffff"
-    idle_color: "#808080" // optional, defaults to "#808080"
-    decrease_color: "#000000" // optional, defaults to "#000000"
     background_color: "#000000" // optional, defaults to "#000000"
 }
 ```
