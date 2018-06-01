@@ -1,7 +1,6 @@
 In header ["../third_party/chameleon/source/flow_display.hpp"](../blob/master/source/flow_display.hpp).
 
-`chameleon::flow_display` displays a stream of flow events.
-
+`chameleon::flow_display` displays a stream of flow events. It has a transparent background to be rendered over another display.
 
 ```cpp
 namespace chameleon {
