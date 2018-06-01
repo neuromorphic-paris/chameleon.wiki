@@ -2,7 +2,6 @@ In header ["../third_party/chameleon/source/color_display.hpp"](../blob/master/s
 
 `chameleon::color_display` displays a stream of color events without tone-mapping.
 
-
 ```cpp
 namespace chameleon {
     class color_display : public QQuickItem {
