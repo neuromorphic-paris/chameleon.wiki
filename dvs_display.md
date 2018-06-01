@@ -104,6 +104,7 @@ namespace chameleon {
 - `decrease_color` is the color used to represent decreasing light. An exponential decay is used as weight to linearly combine `decrease_color` and `idle_color` on pixels where the last event is a light decrease.
 - `background_color` is the color used to fill the component's strips used to compensate for the parent shape.
 - `Event` must have at least the properties `t`, ``x`, `y` and `is_increase`.
+- `paint_area` is the rectangle in which the events will actually be drawn. `paint_area` has the same shape (ratio of width over height) as `canvas_size`.
 
 `chameleon::dvs_display` is associated with a `chameleon::dvs_display_renderer` to handle OpenGL calls.
 
@@ -140,7 +141,6 @@ namespace chameleon {
 ```
 
 - `clear_area` is the rectangle in which the display must be drawn, in screen coordinates.
-- `paint_area` is the rectangle inside clear_area in which the events will actually be drawn. `paint_area` has the same shape (ratio of width over height) as `canvas_size`.
 - `window_height` is the total window height (used to convert from Qt coordinates to OpenGL coordinates).
 
 A typical QML instantiation has the following syntax:
