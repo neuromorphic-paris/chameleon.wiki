@@ -102,7 +102,7 @@ namespace chameleon {
 - `increase_color` is the color used to represent increasing light. An exponential decay is used as weight to linearly combine `increase_color` and `idle_color` on pixels where the last event is a light increase.
 - `idle_color` is the color used to represent idle pixels.
 - `decrease_color` is the color used to represent decreasing light. An exponential decay is used as weight to linearly combine `decrease_color` and `idle_color` on pixels where the last event is a light decrease.
-- `background_color` is the color used to fill the component's strip used to compensate for the parent shape.
+- `background_color` is the color used to fill the component's strips used to compensate for the parent shape.
 - `Event` must have at least the properties `t`, ``x`, `y` and `is_increase`.
 
 `chameleon::dvs_display` is associated with a `chameleon::dvs_display_renderer` to handle OpenGL calls.
