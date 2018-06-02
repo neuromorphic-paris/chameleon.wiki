@@ -1,4 +1,4 @@
-In header ["../third_party/chameleon/source/frame_generator.hpp"](../blob/master/source/frame_generator.hpp).
+In header ["../third_party/chameleon/source/frame_generator.hpp"](../blob/master/source/frame_generator.hpp)
 
 `chameleon::frame_generator` takes screenshots of the window. Any modification to a Chameleon display before calling `chameleon::frame_generator::save_frame_to` is guaranteed to appear in the resulting frame.
 
