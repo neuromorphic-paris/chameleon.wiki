@@ -1,4 +1,4 @@
-In header ["../third_party/chameleon/source/dvs_display.hpp"](../blob/master/source/dvs_display.hpp).
+In header ["../third_party/chameleon/source/dvs_display.hpp"](../blob/master/source/dvs_display.hpp)
 
 `chameleon::dvs_display` displays a stream of DVS events.
 
