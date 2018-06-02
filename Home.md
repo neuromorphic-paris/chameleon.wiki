@@ -2,9 +2,9 @@ The following pages contain documentation meant for advanced users looking for s
 
 - [[background_cleaner]]
 - [[blob_display]]
-- [[change_detection_display]]
+- [[dvs_display]]
 - [[color_display]]
 - [[flow_display]]
 - [[frame_generator]]
 - [[grey_display]]
-- [[logarithmic_display]]
+- [[delta_t_display]]
