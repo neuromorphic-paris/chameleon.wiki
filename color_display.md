@@ -1,4 +1,4 @@
-In header ["../third_party/chameleon/source/color_display.hpp"](../blob/master/source/color_display.hpp).
+In header ["../third_party/chameleon/source/color_display.hpp"](../blob/master/source/color_display.hpp)
 
 `chameleon::color_display` displays a stream of color events without tone-mapping.
 
