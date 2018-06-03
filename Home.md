@@ -1,3 +1,7 @@
+The following pages contain user guides for specific tasks:
+
+- [[use Qt in a premake project]]
+
 The following pages contain documentation meant for advanced users looking for specific information:
 
 - [[background_cleaner]]
