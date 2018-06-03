@@ -22,7 +22,7 @@ solution 'solution'
         kind 'ConsoleApp'
         language 'C++'
         location 'build'
-        files {'source/*.hpp', 'source/*.cpp'}
+        files {'source/project.hpp', 'source/project.cpp'}
         files(qt.moc({
             'third_party/chameleon/source/background_cleaner.hpp',
             'third_party/chameleon/source/dvs_display.hpp'},
@@ -139,7 +139,7 @@ solution 'solution'
         kind 'ConsoleApp'
         language 'C++'
         location 'build'
-        files {'source/*.hpp', 'source/*.cpp'}
+        files {'source/project.hpp', 'source/project.cpp'}
         files(qt.moc({
             'third_party/chameleon/source/background_cleaner.hpp',
             'third_party/chameleon/source/dvs_display.hpp'},
@@ -152,4 +152,3 @@ solution 'solution'
         linkoptions(qt.linkoptions(os_to_configuration))
 ```
 would used the default values provided by `qt.lua`, but would use the executable located at */custom/path/to/moc* as `moc` when run on linux.
-
