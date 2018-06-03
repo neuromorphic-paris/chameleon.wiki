@@ -151,5 +151,5 @@ solution 'solution'
         buildoptions(qt.buildoptions(os_to_configuration))
         linkoptions(qt.linkoptions(os_to_configuration))
 ```
-would used the default values provided by `qt.lua`, but would use the executable located at *custom/path/to/moc* to generate the extra file when run on linux.
+would used the default values provided by `qt.lua`, but would use the executable located at */custom/path/to/moc* as `moc` when run on linux.
 
