@@ -44,6 +44,7 @@ function qt.moc(files, target_directory, os_to_configuration)
 -- includedirs returns a list to be passed to premake's includedirs function.
 -- os_to_configuration can be used to override os-specific configurations.
 -- Only parameters different from the default need to be specified.
+function qt.includedirs(os_to_configuration)
 
 -- libdirs returns a list to be passed to premake's libdirs function.
 -- os_to_configuration can be used to override os-specific configurations.
