@@ -77,7 +77,7 @@ function qt.linkoptions(os_to_configuration)
   - `buildoptions`: an array of strings, meant to be given to premake's `buildoptions` function.
   - `linkoptions`: an array of strings, meant to be given to premake's `linkoptions` function.
 
-`qt.lua` provides the following default configurations:
+`qt.lua` uses the following default configurations:
 ```lua
 local os_to_default_configuration = {
     bsd = {
