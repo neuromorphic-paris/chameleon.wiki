@@ -80,8 +80,8 @@ namespace chameleon {
 
         signals:
 
-        /// paintAreaChanged notifies a paint area change.
-        void paintAreaChanged(QRectF paint_area);
+        /// paint_area_changed notifies a paint area change.
+        void paint_area_changed(QRectF paint_area);
 
         public slots:
 
