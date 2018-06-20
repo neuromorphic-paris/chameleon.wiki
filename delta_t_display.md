@@ -76,8 +76,8 @@ namespace chameleon {
         /// discards_changed notifies a change in the discards.
         void discards_changed(QVector2D discards);
 
-        /// paint_area_changed notifies a paint area change.
-        void paint_area_changed(QRectF paint_area);
+        /// paintAreaChanged notifies a paint area change.
+        void paintAreaChanged(QRectF paint_area);
 
         public slots:
 
