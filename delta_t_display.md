@@ -10,7 +10,6 @@ namespace chameleon {
         Q_PROPERTY(QVector2D discards READ discards WRITE set_discards NOTIFY discards_changed)
         Q_PROPERTY(float discard_ratio READ discard_ratio WRITE set_discard_ratio)
         Q_PROPERTY(colormap colormap READ colormap WRITE set_colormap)
-        Q_PROPERTY(QColor background_color READ background_color WRITE set_background_color)
         Q_PROPERTY(QRectF paint_area READ paint_area)
         Q_ENUMS(Colormap)
         public:
@@ -48,14 +47,6 @@ namespace chameleon {
 
         /// colormap returns the currently used colormap.
         virtual Colormap colormap();
-
-        /// set_background_color defines the background grey used to compensate the parent's shape.
-        /// The background grey will be passed to the openGL renderer, therefore it should only be set during qml
-        /// construction.
-        virtual void set_background_color(QColor background_color);
-
-        /// background_color returns the currently used background_color.
-        virtual QColor background_color() const;
 
         /// paint_area returns the paint area in window coordinates.
         virtual QRectF paint_area() const;
