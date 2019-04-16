@@ -54,7 +54,6 @@ namespace chameleon {
 ```
 
 - `canvas_size` is the pixel array size. As an example, if `x` is in the range `[0, 319]` and `y` is in the range `[0, 239]`, `canvas_size` must be `QSize(320, 240)`.
-- `background_color` is the color used to fill the component's strips used to compensate for the parent shape.
 - `Event` must have at least the properties `x`, `y`, `r`, `g` and `b`. The color components must be in the range `[0, 1]`.
 - `begin` and `end` are the begin and past-the-end iterators to a range of `canvas_size.width() * canvas_size.height()` objects with at least the properties `r`, `g` and `b`. The object associated with the pixel at coordinates `[x, y]` must be at the index `x + y * canvas_size.width()` in the range.
 - `paint_area` is the rectangle in which the events will actually be drawn. `paint_area` has the same shape (ratio of width over height) as `canvas_size`.
@@ -66,7 +65,7 @@ namespace chameleon {
     class dvs_display_renderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-        color_display_renderer(QSize canvas_size, QColor background_color);
+        color_display_renderer(QSize canvas_size);
 
         /// set_rendering_area defines the rendering area.
         virtual void set_rendering_area(QRectF clear_area, QRectF paint_area, int window_height);
@@ -95,6 +94,5 @@ A typical QML instantiation has the following syntax:
 ```qml
 ColorDisplay {
     canvas_size: "320x240" // required
-    background_color: "#000000" // optional, defaults to "#000000"
 }
 ```
