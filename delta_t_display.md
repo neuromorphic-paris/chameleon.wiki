@@ -94,7 +94,6 @@ namespace chameleon {
   - `Colormap::Grey` maps the values to grey levels (all components are equal in RGB space).
   - `Colormap::Hot` mimics MATLAB's [hot colormap](https://fr.mathworks.com/help/matlab/ref/hot.html).
   - `Colormap::Jet` mimics MATLAB's [jet colormap](https://fr.mathworks.com/help/matlab/ref/jet.html).
-- `background_color` is the grey used to fill the component's strips used to compensate for the parent shape.
 - `Event` must have at least the properties `x`, `y`, and `delta_t`.
 - `begin` and `end` are the begin and past-the-end iterators to a range of `canvas_size.width() * canvas_size.height()` objects with at least the property `delta_t`. The object associated with the pixel at coordinates `[x, y]` must be at the index `x + y * canvas_size.width()` in the range.
 - `paint_area` is the rectangle in which the events will actually be drawn. `paint_area` has the same shape (ratio of width over height) as `canvas_size`.
@@ -109,8 +108,7 @@ namespace chameleon {
         delta_t_display_renderer(
             QSize canvas_size,
             float discard_ratio,
-            std::size_t colormap,
-            QColor background_color);
+            std::size_t colormap);
 
         /// set_rendering_area defines the rendering area.
         virtual void set_rendering_area(QRectF clear_area, QRectF paint_area, int window_height);
@@ -151,6 +149,5 @@ DeltaTDisplay {
     discards: Qt.vector2d(0, 0) // optional, defaults to Qt.vector2d(0, 0)
     discard_ratio: 0.01 // optional, defaults to 0.01 
     colormap: DeltaTDisplay.Grey // optional, defaults to DeltaTDisplay.Grey
-    background_color: "#000000" // optional, defaults to "#000000"
 }
 ```
