@@ -8,7 +8,6 @@ namespace chameleon {
         Q_OBJECT
         Q_INTERFACES(QQmlParserStatus)
         Q_PROPERTY(QSize canvas_size READ canvas_size WRITE set_canvas_size)
-        Q_PROPERTY(QColor background_color READ background_color WRITE set_background_color)
         Q_PROPERTY(QRectF paint_area READ paint_area)
         public:
         grey_display();
@@ -20,14 +19,6 @@ namespace chameleon {
 
         /// canvas_size returns the currently used canvas_size.
         virtual QSize canvas_size() const;
-
-        /// set_background_color defines the background grey used to compensate the parent's shape.
-        /// The background grey will be passed to the openGL renderer, therefore it should only be set during qml
-        /// construction.
-        virtual void set_background_color(QColor background_color);
-
-        /// background_color returns the currently used background_color.
-        virtual QColor background_color() const;
 
         /// paint_area returns the paint area in window coordinates.
         virtual QRectF paint_area() const;
@@ -75,7 +66,7 @@ namespace chameleon {
     class dvs_display_renderer : public QObject, public QOpenGLFunctions_3_3_Core {
         Q_OBJECT
         public:
-        grey_display_renderer(QSize canvas_size, QColor background_color);
+        grey_display_renderer(QSize canvas_size);
 
         /// set_rendering_area defines the rendering area.
         virtual void set_rendering_area(QRectF clear_area, QRectF paint_area, int window_height);
