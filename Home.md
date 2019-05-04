@@ -1,3 +1,5 @@
+Check out the [tutorials](https://github.com/neuromorphic-paris/tutorials) if you are new to the framework.
+
 The following pages contain user guides for specific tasks:
 
 - [[use Qt in a premake project]]
